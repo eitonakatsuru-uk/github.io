@@ -1,14 +1,167 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Github Pages公開練習</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ポートフォリオ — [Your Name]</title>
+  <meta name="description" content="シンプルでモダンなポートフォリオ。プロジェクト・スキル・連絡先を紹介します。" />
+  <style>
+    :root{
+      --bg:#ffffff; --fg:#0f1724; --muted:#6b7280; --accent:#2563eb; --card:#f8fafc;
+    }
+    [data-theme="dark"]{ --bg:#0b1220; --fg:#e6eef8; --muted:#9aa6b2; --accent:#60a5fa; --card:#071022; }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased}
+
+    .container{max-width:980px;margin:32px auto;padding:20px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .avatar{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#7c3aed);display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    h1{margin:0;font-size:1.25rem}
+    p.lead{margin:6px 0 0;color:var(--muted)}
+
+    nav a{margin-left:12px;text-decoration:none;color:var(--muted);font-weight:600}
+    nav a:hover{color:var(--accent)}
+
+    main{margin-top:28px;display:grid;grid-template-columns:1fr 320px;gap:24px}
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 18px rgba(2,6,23,0.06)}
+
+    .about h2,.projects h2,.contact h2{margin-top:0}
+    .skills{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+    .tag{padding:6px 10px;border-radius:999px;background:rgba(0,0,0,0.04);font-weight:600;color:var(--muted);font-size:0.9rem}
+
+    .project{padding:12px;border-radius:10px;border:1px solid rgba(0,0,0,0.04);margin-bottom:12px;background:linear-gradient(180deg,transparent,rgba(0,0,0,0.01))}
+    .project h3{margin:0 0 6px}
+    .project p{margin:0;color:var(--muted)}
+    .project .links{margin-top:8px}
+    .btn{display:inline-block;padding:8px 12px;border-radius:8px;text-decoration:none;background:var(--accent);color:white;font-weight:700}
+
+    aside .meta{display:flex;flex-direction:column;gap:12px}
+    .meta .item{display:flex;flex-direction:column}
+    .meta small{color:var(--muted)}
+
+    footer{margin-top:28px;text-align:center;color:var(--muted);font-size:0.9rem}
+
+    /* responsive */
+    @media (max-width:900px){main{grid-template-columns:1fr;}.avatar{width:48px;height:48px}.brand{gap:8px}}
+  </style>
 </head>
-
 <body>
-    <h1>こんばんは</h1>
-</body>
+  <div class="container" id="page">
+    <header>
+      <div class="brand">
+        <div class="avatar">YN</div>
+        <div>
+          <h1>[Your Name]</h1>
+          <p class="lead">フロントエンドエンジニア / デザイナー — シンプルで使いやすいUIを作ります</p>
+        </div>
+      </div>
 
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+        <button id="themeBtn" style="margin-left:12px;padding:8px 10px;border-radius:8px;border:0;background:transparent;color:var(--muted);cursor:pointer">Toggle</button>
+      </nav>
+    </header>
+
+    <main>
+      <section>
+        <div class="card about" id="about">
+          <h2>About</h2>
+          <p>こんにちは。私は [Your Name] です。WebアプリやUI設計、レスポンシブデザインを得意としています。短く自己紹介文を入れてください。実務経験や強み、興味のある分野を数行でまとめるのが効果的です。</p>
+
+          <h3 style="margin-top:18px">スキル</h3>
+          <div class="skills">
+            <div class="tag">HTML</div>
+            <div class="tag">CSS</div>
+            <div class="tag">JavaScript</div>
+            <div class="tag">React</div>
+            <div class="tag">WebRTC</div>
+            <div class="tag">Figma</div>
+          </div>
+
+          <h3 style="margin-top:18px">経歴（抜粋）</h3>
+          <ul>
+            <li><strong>会社A</strong> — フロントエンド開発 (2022–現在)</li>
+            <li><strong>会社B</strong> — UIデザイン (2019–2022)</li>
+          </ul>
+        </div>
+
+        <div class="card projects" id="projects" style="margin-top:16px">
+          <h2>Projects</h2>
+
+          <div class="project">
+            <h3>PTT Talk (WebRTC デモ)</h3>
+            <p>ブラウザで動くPush-to-Talkトランシーバーのプロトタイプ。Shift+Sで会話を制御します。</p>
+            <div class="links"><a class="btn" href="#" onclick="alert('ここにデモのURLやGitHubリンクを入れてください')">GitHub</a></div>
+          </div>
+
+          <div class="project">
+            <h3>プロジェクトB</h3>
+            <p>短い説明を入れてください。技術スタックや担当箇所を1〜2行で。</p>
+            <div class="links"><a class="btn" href="#">詳細</a></div>
+          </div>
+
+        </div>
+      </section>
+
+      <aside>
+        <div class="card">
+          <div class="meta">
+            <div class="item">
+              <strong>連絡先</strong>
+              <small>example@example.com</small>
+            </div>
+            <div class="item">
+              <strong>場所</strong>
+              <small>日本, Tokyo</small>
+            </div>
+            <div class="item">
+              <strong>ダウンロード</strong>
+              <small><a href="#" id="resumeLink">Resume (PDF)</a></small>
+            </div>
+          </div>
+        </div>
+
+        <div class="card contact" id="contact" style="margin-top:16px">
+          <h2>Contact</h2>
+          <form id="contactForm">
+            <label style="display:block;margin-bottom:8px"><small>お名前</small><input name="name" required style="width:100%;padding:8px;margin-top:6px;border-radius:8px;border:1px solid #ddd;background:transparent;color:var(--fg)"></label>
+            <label style="display:block;margin-bottom:8px"><small>メール</small><input name="email" type="email" required style="width:100%;padding:8px;margin-top:6px;border-radius:8px;border:1px solid #ddd;background:transparent;color:var(--fg)"></label>
+            <label style="display:block;margin-bottom:8px"><small>メッセージ</small><textarea name="message" required style="width:100%;padding:8px;margin-top:6px;border-radius:8px;border:1px solid #ddd;background:transparent;color:var(--fg);min-height:100px"></textarea></label>
+            <button type="submit" class="btn">送信</button>
+          </form>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      © <span id="year"></span> [Your Name]. Built with ❤️. 
+    </footer>
+  </div>
+
+  <script>
+    // small JS: theme toggle, contact form mailto, set year
+    const themeBtn = document.getElementById('themeBtn');
+    const page = document.getElementById('page');
+    function applyTheme(t){ document.documentElement.setAttribute('data-theme', t); localStorage.setItem('theme', t); }
+    const saved = localStorage.getItem('theme') || (window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+    applyTheme(saved);
+    themeBtn.addEventListener('click', ()=> applyTheme(document.documentElement.getAttribute('data-theme')==='dark' ? 'light' : 'dark'));
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    document.getElementById('contactForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const subject = encodeURIComponent('ポートフォリオ問い合わせ（' + f.get('name') + '）');
+      const body = encodeURIComponent('名前: ' + f.get('name') + '\nメール: ' + f.get('email') + '\n\n' + f.get('message'));
+      window.location.href = `mailto:example@example.com?subject=${subject}&body=${body}`;
+    });
+
+    // placeholder for resume link
+    document.getElementById('resumeLink').addEventListener('click', (e)=>{ e.preventDefault(); alert('ここに履歴書PDFのパスを置いてください（例: /assets/resume.pdf）'); });
+  </script>
+</body>
 </html>
